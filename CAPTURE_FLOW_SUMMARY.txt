@@ -1,0 +1,166 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                   HAIR ASSESSMENT CAPTURE FLOW                            ║
+║                        (5 PHOTOS REQUIRED)                                ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  1. FRONT VIEW                                                          │
+│  ───────────────                                                         │
+│  👤 Face Detection: Yaw = 0° (looking straight ahead)                   │
+│  📱 Device Motion: Not used                                             │
+│  ✓ Validation: Face yaw within ±12° of 0°                              │
+│  ⏱️  Countdown: Immediate (no stability period)                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  2. RIGHT 45° VIEW                                                      │
+│  ──────────────────                                                      │
+│  👤 Face Detection: Yaw = -35° (head turned right)                      │
+│  📱 Device Motion: Not used                                             │
+│  ✓ Validation: Face yaw within ±12° of -35°                            │
+│  ⏱️  Countdown: Immediate (no stability period)                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  3. LEFT 45° VIEW                                                       │
+│  ─────────────────                                                       │
+│  👤 Face Detection: Yaw = 35° (head turned left)                        │
+│  📱 Device Motion: Not used                                             │
+│  ✓ Validation: Face yaw within ±12° of 35°                             │
+│  ⏱️  Countdown: Immediate (no stability period)                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  4. TOP VIEW ⭐ (CRITICAL - DUAL VALIDATION)                           │
+│  ────────────                                                            │
+│  📱 Device Motion:                                                       │
+│     • Pitch = π/2 (90°) - phone parallel to ground                      │
+│     • Minimum = 1.2 rad (~70°) - ensures overhead                       │
+│     • Tolerance = ±0.25 rad (±14°)                                      │
+│     • Roll tolerance = 0.35 rad (allows wobble)                         │
+│                                                                          │
+│  👤 Face Detection:                                                      │
+│     • Pitch = 60° (chin dropped, looking down)                          │
+│     • Tolerance = ±15°                                                  │
+│                                                                          │
+│  ✓ Validation: BOTH device angle AND face pose must be correct         │
+│  🔊 Audio: "Hold phone above head, screen down. Drop chin."             │
+│  🎯 Visual: Phone icon rotated 90°, "Screen Down" label                 │
+│  ⏱️  Countdown: 1.5 second stability period required                    │
+│                                                                          │
+│  FLOW:                                                                   │
+│  1️⃣  User raises phone → beeps guide to correct angle                   │
+│  2️⃣  Device angle ✓ → border turns green, ask for chin down            │
+│  3️⃣  Face pose ✓ → both indicators green                                │
+│  4️⃣  Hold 1.5s → countdown 3-2-1 → capture                              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  5. BACK VIEW ⭐ (CRITICAL - AUDIO-GUIDED)                             │
+│  ─────────────                                                           │
+│  📱 Device Motion (DUAL-AXIS):                                           │
+│                                                                          │
+│     PITCH (How far back):                                               │
+│     • Target = -0.65 rad (behind head, angled down)                     │
+│     • Minimum = -1.0 rad (must reach far back)                          │
+│     • Tolerance = ±0.25 rad (±14°)                                      │
+│                                                                          │
+│     ROLL (Screen orientation):                                          │
+│     • Target = π rad (180° - screen faces away)                         │
+│     • Tolerance = 0.2 rad (±11°)                                        │
+│                                                                          │
+│  👤 Face Detection: DISABLED (camera sees back of head)                 │
+│                                                                          │
+│  ✓ Validation: Both pitch AND roll must be in range                    │
+│  🔊 Audio: PRIMARY guidance (user can't see screen)                     │
+│     • "Reach phone behind head, screen away, angle down"                │
+│     • Beep frequency = proximity indicator                              │
+│  🎯 Visual: Phone icon rotated 180°, "Screen Away" label                │
+│  ⏱️  Countdown: 1.5 second stability period required                    │
+│                                                                          │
+│  FLOW:                                                                   │
+│  1️⃣  User reaches behind → slow beeps (far from target)                 │
+│  2️⃣  Rotate screen away → audio confirms "rotate more"                  │
+│  3️⃣  Angle down at scalp → beeps speed up                               │
+│  4️⃣  Both axes ✓ → fast beeps + "Perfect, hold steady"                 │
+│  5️⃣  Hold 1.5s → countdown 3-2-1 → capture                              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                         FEEDBACK SYSTEMS                                  ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  🎨 VISUAL (Border Color):                                                ║
+║     • RED    = Not in position / incorrect angle                         ║
+║     • GREEN  = Correct position / ready for capture                      ║
+║     • YELLOW = Countdown in progress (3-2-1)                             ║
+║                                                                           ║
+║  🔊 AUDIO (Voice Guidance):                                               ║
+║     • Initial instruction (on angle change)                              ║
+║     • Corrective feedback (every ~2 seconds)                             ║
+║     • Confirmation ("Perfect, hold steady")                              ║
+║                                                                           ║
+║  🔔 BEEPS (Proximity Feedback):                                           ║
+║     • 1.2s intervals = Far from target, keep moving                      ║
+║     • 0.8s intervals = Getting closer                                    ║
+║     • 0.5s intervals = Very close, fine-tune                             ║
+║     • 0.3s intervals = Locked in, hold position!                         ║
+║                                                                           ║
+║  ✅ STATUS INDICATORS:                                                    ║
+║     • "Angle ✓/✗"    = Device pitch/roll (motion sensors)               ║
+║     • "Position ✓/✗" = Face pose (ARKit face tracking)                  ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    WHY THIS DESIGN WORKS                                  ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  ✓ Multi-Modal Feedback                                                  ║
+║    Users get visual, audio, and haptic cues simultaneously               ║
+║                                                                           ║
+║  ✓ Progressive Guidance                                                  ║
+║    Instructions start broad, become specific as user gets closer         ║
+║                                                                           ║
+║  ✓ Trust + Verification                                                  ║
+║    We trust users to follow instructions, sensors verify compliance      ║
+║                                                                           ║
+║  ✓ Accessibility                                                         ║
+║    BACK view works without seeing screen (audio-only guidance)           ║
+║                                                                           ║
+║  ✓ Forgiving Tolerances                                                  ║
+║    Ranges account for physical difficulty of poses                       ║
+║                                                                           ║
+║  ✓ Stability Prevention                                                  ║
+║    1.5s hold prevents accidental captures from brief alignment           ║
+║                                                                           ║
+║  ✓ Clear Mental Model                                                    ║
+║    Users understand the target pose and get continuous feedback          ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+KEY TECHNOLOGIES:
+┌───────────────────────────────────────────────────────────────────────┐
+│ • ARKit Face Tracking (TrueDepth Camera)                             │
+│   → Tracks face orientation (yaw, pitch)                              │
+│   → Used for: Front, Right, Left, Top                                 │
+│                                                                        │
+│ • CoreMotion (Gyroscope + Accelerometer)                              │
+│   → Tracks device orientation (pitch, roll)                           │
+│   → Used for: Top, Back                                               │
+│                                                                        │
+│ • AVSpeechSynthesizer                                                  │
+│   → Text-to-speech for voice guidance                                 │
+│   → Critical for BACK view (screen not visible)                       │
+│                                                                        │
+│ • AudioServicesPlaySystemSound                                         │
+│   → System beep (1057) at variable intervals                          │
+│   → Proximity feedback without blocking UI                            │
+└───────────────────────────────────────────────────────────────────────┘
+
+HACKATHON SUCCESS CRITERIA: ✅
+  ✓ Smooth user experience with minimal confusion
+  ✓ Reliable capture of difficult angles (TOP and BACK)
+  ✓ Multi-modal feedback for accessibility
+  ✓ Professional-quality photos for hair assessment
+  ✓ Minimal user intervention / automatic capture flow
